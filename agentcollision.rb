@@ -5,45 +5,49 @@
 class Agentcollision < Formula
   desc "Coordination daemon for parallel AI coding agents"
   homepage "https://github.com/agentcollision/agentcollision"
-  version "0.83.1"
+  version "0.83.2"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://releases.agentcollision.com/v0.83.1/agentcollision_0.83.1_darwin_amd64.tar.gz"
-      sha256 "d13d06a10d9bc60f7f0c02609093af8789a12e335d7c9c7e65c4c092cb0a54b4"
+      url "https://releases.agentcollision.com/v0.83.2/agentcollision_0.83.2_darwin_amd64.tar.gz"
+      sha256 "4fcda7bad098c4b7fae00a8a70d9baff39706e2f8af41d0997e0e762ffeba576"
 
       define_method(:install) do
         bin.install "agentcollision"
         bin.install_symlink "agentcollision" => "agc"
+        bin.install "agc-hook"
       end
     end
     if Hardware::CPU.arm?
-      url "https://releases.agentcollision.com/v0.83.1/agentcollision_0.83.1_darwin_arm64.tar.gz"
-      sha256 "89f708885c607a959d44040abcaa5402b6cdcf20050e8555bf65b58da2a49d78"
+      url "https://releases.agentcollision.com/v0.83.2/agentcollision_0.83.2_darwin_arm64.tar.gz"
+      sha256 "9daf2f0165a83544c546d1549d67f1a1c0b31aafef09b12e20fc8f22722e1973"
 
       define_method(:install) do
         bin.install "agentcollision"
         bin.install_symlink "agentcollision" => "agc"
+        bin.install "agc-hook"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://releases.agentcollision.com/v0.83.1/agentcollision_0.83.1_linux_amd64.tar.gz"
-      sha256 "b7904b333368634beab7a6af055f2a72c7c0c7b5d7c323138da22335fbe937c7"
+      url "https://releases.agentcollision.com/v0.83.2/agentcollision_0.83.2_linux_amd64.tar.gz"
+      sha256 "457b85b2eb327f64a3f50c750ab91cbfd6a1731f398bd20bc5699d2dde84d061"
       define_method(:install) do
         bin.install "agentcollision"
         bin.install_symlink "agentcollision" => "agc"
+        bin.install "agc-hook"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://releases.agentcollision.com/v0.83.1/agentcollision_0.83.1_linux_arm64.tar.gz"
-      sha256 "1a91ff86b375b7a90d0cb7360ea754c4ee7d3e0a8c859ebb6e542a4674b8d739"
+      url "https://releases.agentcollision.com/v0.83.2/agentcollision_0.83.2_linux_arm64.tar.gz"
+      sha256 "10319d9d5ba545574729d5ffbda62972207ed147070e4837d163d89411ab79d0"
       define_method(:install) do
         bin.install "agentcollision"
         bin.install_symlink "agentcollision" => "agc"
+        bin.install "agc-hook"
       end
     end
   end
