@@ -5,13 +5,13 @@
 class Agentcollision < Formula
   desc "Coordination daemon for parallel AI coding agents"
   homepage "https://github.com/agentcollision/agentcollision"
-  version "0.84.10"
+  version "0.84.11"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://releases.agentcollision.com/v0.84.10/agentcollision_0.84.10_darwin_amd64.tar.gz"
-      sha256 "6a685d7b67114cbbeee7566b8df37bd882e4208b6129c65ef41fec54b354c518"
+      url "https://releases.agentcollision.com/v0.84.11/agentcollision_0.84.11_darwin_amd64.tar.gz"
+      sha256 "04f90ec83b94e85769104aa41cd1c53b59739ccbdefc84561b6bef0af3bfda7b"
 
       define_method(:install) do
         bin.install "agentcollision"
@@ -20,8 +20,8 @@ class Agentcollision < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://releases.agentcollision.com/v0.84.10/agentcollision_0.84.10_darwin_arm64.tar.gz"
-      sha256 "9dbb59915b57d7cb999602ef739e5035724f14fb64af712c1bfbb134cb4f5309"
+      url "https://releases.agentcollision.com/v0.84.11/agentcollision_0.84.11_darwin_arm64.tar.gz"
+      sha256 "7d3e1bd8f8d12bedeba6cd7d32a39a16b31424a457a740c6e8d24567667d7bd8"
 
       define_method(:install) do
         bin.install "agentcollision"
@@ -33,8 +33,8 @@ class Agentcollision < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://releases.agentcollision.com/v0.84.10/agentcollision_0.84.10_linux_amd64.tar.gz"
-      sha256 "3a08470c00a859463c6bc1e75b68569db77b3d338cf7503885cad745927b614a"
+      url "https://releases.agentcollision.com/v0.84.11/agentcollision_0.84.11_linux_amd64.tar.gz"
+      sha256 "d5c75485cff5d5d69ff48cdfdf2520ca5518159a3e2caa283a54829d72eea8e5"
       define_method(:install) do
         bin.install "agentcollision"
         bin.install_symlink "agentcollision" => "agc"
@@ -42,8 +42,8 @@ class Agentcollision < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://releases.agentcollision.com/v0.84.10/agentcollision_0.84.10_linux_arm64.tar.gz"
-      sha256 "adbf8697add741a952973167cacae19881f85099838c197732b436277b298a2f"
+      url "https://releases.agentcollision.com/v0.84.11/agentcollision_0.84.11_linux_arm64.tar.gz"
+      sha256 "aa8bc15688937c0ad4885673d9122e0405bc6b46abca144ddb869ef102790a8d"
       define_method(:install) do
         bin.install "agentcollision"
         bin.install_symlink "agentcollision" => "agc"
@@ -77,6 +77,11 @@ class Agentcollision < Formula
   def caveats
     <<~'EOS'
       AgentCollision #{version} installed.
+
+      macOS may now ask to let "agentcollision" access files in your Desktop
+      (or Documents, Downloads) folder. Click Allow: until then, edits in
+      repos there are checked only against files other chats hold. Missed it?
+      System Settings > Privacy & Security > Files and Folders > agentcollision.
 
       First-time setup (opens a guided page in your browser):
         agc setup
