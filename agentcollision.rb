@@ -5,13 +5,13 @@
 class Agentcollision < Formula
   desc "Coordination daemon for parallel AI coding agents"
   homepage "https://github.com/agentcollision/agentcollision"
-  version "0.84.9"
+  version "0.84.10"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://releases.agentcollision.com/v0.84.9/agentcollision_0.84.9_darwin_amd64.tar.gz"
-      sha256 "e566c7b571960a5981964fb7076af0164f7f00441e82e5401cdf01834cea3847"
+      url "https://releases.agentcollision.com/v0.84.10/agentcollision_0.84.10_darwin_amd64.tar.gz"
+      sha256 "6a685d7b67114cbbeee7566b8df37bd882e4208b6129c65ef41fec54b354c518"
 
       define_method(:install) do
         bin.install "agentcollision"
@@ -20,8 +20,8 @@ class Agentcollision < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://releases.agentcollision.com/v0.84.9/agentcollision_0.84.9_darwin_arm64.tar.gz"
-      sha256 "088f8e267976db963f23fd4f8fe3e5a5678be534a021bbdb65fd8687429ece70"
+      url "https://releases.agentcollision.com/v0.84.10/agentcollision_0.84.10_darwin_arm64.tar.gz"
+      sha256 "9dbb59915b57d7cb999602ef739e5035724f14fb64af712c1bfbb134cb4f5309"
 
       define_method(:install) do
         bin.install "agentcollision"
@@ -33,8 +33,8 @@ class Agentcollision < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://releases.agentcollision.com/v0.84.9/agentcollision_0.84.9_linux_amd64.tar.gz"
-      sha256 "78159109724a157c5d9ec8753580a3a99977393a108778cfafdd52333be92f8e"
+      url "https://releases.agentcollision.com/v0.84.10/agentcollision_0.84.10_linux_amd64.tar.gz"
+      sha256 "3a08470c00a859463c6bc1e75b68569db77b3d338cf7503885cad745927b614a"
       define_method(:install) do
         bin.install "agentcollision"
         bin.install_symlink "agentcollision" => "agc"
@@ -42,8 +42,8 @@ class Agentcollision < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://releases.agentcollision.com/v0.84.9/agentcollision_0.84.9_linux_arm64.tar.gz"
-      sha256 "18bb953b4997095bc8d1d2603c4d3647759aac12a2438ab90dd80a58fc71c85a"
+      url "https://releases.agentcollision.com/v0.84.10/agentcollision_0.84.10_linux_arm64.tar.gz"
+      sha256 "adbf8697add741a952973167cacae19881f85099838c197732b436277b298a2f"
       define_method(:install) do
         bin.install "agentcollision"
         bin.install_symlink "agentcollision" => "agc"
